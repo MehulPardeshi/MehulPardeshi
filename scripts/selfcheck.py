@@ -3,7 +3,6 @@
 
   - a generated image is missing, is not valid XML, is too big, or holds anything
     other than plain shapes and text (no script, no outside reference, no at sign);
-  - the "Now building" card names a repo listed in scripts/hidden_repos.txt;
   - an image has not been redrawn for more than STALE_DAYS (GitHub kept failing);
   - with --only-generated: the run changed any file outside assets/generated/.
 
@@ -12,7 +11,6 @@ image and warn, and this check passes until the image is a week old.
 """
 import datetime as dt
 import glob
-import hashlib
 import os
 import re
 import subprocess
@@ -21,7 +19,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(ROOT, "assets", "generated")
-WANT = ["activity-dark.svg", "activity-light.svg", "now-dark.svg", "now-light.svg"]
+WANT = ["activity-dark.svg", "activity-light.svg"]
 MAX_KB = 8
 STALE_DAYS = 7
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
@@ -30,20 +28,8 @@ BAD = ["<script", "<foreignObject", "<animate", "<set ", "<image", "<use", "<fil
 errors = []
 
 
-def hidden():
-    names, hashes = set(), set()
-    for line in open(os.path.join(ROOT, "scripts", "hidden_repos.txt"), encoding="utf-8"):
-        line = line.strip()
-        if line.lower().startswith("sha256:"):
-            hashes.add(line[7:].strip().lower())
-        elif line and not line.startswith("#"):
-            names.add(line.lower())
-    return names, hashes
-
-
 def main():
     today = dt.datetime.now(dt.timezone.utc).date()
-    names, hashes = hidden()
     for fn in WANT:
         path = os.path.join(GEN, fn)
         if not os.path.exists(path):
@@ -76,12 +62,6 @@ def main():
             drawn = dt.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1)))
             if (today - drawn).days > STALE_DAYS:
                 errors.append("%s was last redrawn on %s, more than %d days ago" % (fn, drawn.isoformat(), STALE_DAYS))
-        if fn.startswith("now-"):
-            for el in root.iter():
-                if el.tag.split("}")[-1] == "text" and el.get("font-weight") == "700":
-                    low = (el.text or "").lower()
-                    if low in names or hashlib.sha256(low.encode()).hexdigest() in hashes:
-                        errors.append("%s shows a hidden repo" % fn)
     extra = sorted(os.path.basename(p) for p in glob.glob(os.path.join(GEN, "*")) if os.path.basename(p) not in WANT)
     if extra:
         errors.append("unexpected files in assets/generated: %s" % ", ".join(extra))

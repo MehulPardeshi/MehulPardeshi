@@ -1,5 +1,4 @@
-# Redraws the two self-updating images every day: the activity strip and the
-# "Now building" card. It commits only assets/generated and never README.md.
+# Redraws the activity strip every day. It commits only assets/generated and never README.md.
 name: activity
 on:
   schedule:
@@ -26,11 +25,6 @@ jobs:
           python-version: "3.12"
       - name: Draw the activity strip
         run: python scripts/activity.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_LOGIN: MehulPardeshi
-      - name: Draw the Now building card
-        run: python scripts/now.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: MehulPardeshi

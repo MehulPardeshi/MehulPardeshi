@@ -80,15 +80,6 @@ Any label the agent is under 70% sure of, or whose quote is not in the filing, g
 2. A false positive silences someone who did nothing wrong. (MaverickAI, MarketPlace)
 3. What we leave out is part of the product. (Loopin)
 
-## Now building
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/now-dark.svg">
-    <img src="./assets/generated/now-light.svg" width="100%" alt="The public repositories I pushed to most recently. Redrawn daily from GitHub.">
-  </picture>
-</p>
-
 ## This semester
 
 <p align="center">
