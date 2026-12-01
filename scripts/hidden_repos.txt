@@ -1,0 +1,12 @@
+# Repos that never appear on the "Now building" card (scripts/now.py).
+# SHA-256 of a lower-case repo name.
+
+de-group5-project
+fund-ops
+MehulPardeshi
+demo-repo
+ML-Projects
+Medical-ChatBot-using-Llama2
+Sentient-Analysis
+ai-adoption-index
+

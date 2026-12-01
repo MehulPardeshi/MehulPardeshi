@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+build/.measure.html
+# Local only: the build inputs carry private working notes (sources, open questions, word list).
+build/
+docs/
