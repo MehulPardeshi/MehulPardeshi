@@ -17,15 +17,17 @@ Founder and product lead. Since 2023 I have founded or co-founded three ventures
 - **3** ventures since 2023: [Loopin](https://github.com/Loopin-city/loopin-city), MaverickAI and MarketPlace, a campus marketplace of about 900 members where I set the trust rules (2023 to 2025).
 - **4** published papers: [IJCRT 2026](https://ijcrt.org/viewfull.php?&p_id=IJCRT2606435), [IJRASET 2025](https://doi.org/10.22214/ijraset.2025.75238), [SSRN 2026](https://ssrn.com/abstract=5987394), [Zenodo 2025](https://doi.org/10.5281/zenodo.15202861).
 - **23 of 24** identifying patient fields kept away from the model in Rudhiraksh, with no accuracy loss on the questions we tested ([paper](https://ijcrt.org/viewfull.php?&p_id=IJCRT2606435), co-author).
-- **606** SEC filings from 76 firms behind the AI Adoption Index, read by an AI agent and checked by people before anything is scored.
+- **606** SEC filings from 76 firms behind the [AI Adoption Index](https://github.com/MehulPardeshi/ai-adoption-index-final), read by an AI agent and checked by people before anything is scored.
 
 ## What I build
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-index-dark.svg">
-    <img src="./assets/card-index-light.svg" width="100%" alt="AI Adoption Index. How much do big U.S. financial firms say they use AI? Status: building, fall 2026.">
-  </picture>
+  <a href="https://github.com/MehulPardeshi/ai-adoption-index-final">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-index-dark.svg">
+      <img src="./assets/card-index-light.svg" width="100%" alt="AI Adoption Index. How much do big U.S. financial firms say they use AI? Status: building, fall 2026.">
+    </picture>
+  </a>
 </p>
 
 A yearly index of how much large U.S. financial firms say they actually use AI. On a team of five I am the Responsible AI and evaluation lead: I designed the six evaluation checks and the human-review step, and I coordinate the project and keep its repo and board. The agent, the dataset and the dashboard are my teammates' work.
@@ -66,10 +68,12 @@ An open-source content moderation tool I co-founded with two others: a Chrome ex
 ## Where the person sits
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-dark.svg">
-    <img src="./assets/flow-light.svg" width="100%" alt="How the AI Adoption Index is checked. An agent reads 606 filings. A confidence gate sends any label the agent is under 70% sure of, or cannot back with a quote from the filing, to a person: 200 of 2,353 passages. Then everything is scored into the index.">
-  </picture>
+  <a href="https://github.com/MehulPardeshi/ai-adoption-index-final">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-dark.svg">
+      <img src="./assets/flow-light.svg" width="100%" alt="How the AI Adoption Index is checked. An agent reads 606 filings. A confidence gate sends any label the agent is under 70% sure of, or cannot back with a quote from the filing, to a person: 200 of 2,353 passages. Then everything is scored into the index.">
+    </picture>
+  </a>
 </p>
 
 Any label the agent is under 70% sure of, or whose quote is not in the filing, goes to a person: 200 of 2,353 passages. I designed that human-review step. The agent and the pipeline around it are my teammates' work.
